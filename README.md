@@ -1,90 +1,44 @@
-# Java CRUD Student
+# First Java CRUD REST Application
 
-A beginner-friendly CRUD web application built with Java, Spring Boot, Maven, Thymeleaf, Spring Data JPA, and an H2 database.
+A Spring Boot web and REST API application for managing student records, built with Java, Spring Web, Spring Data JPA, Thymeleaf, and an H2 in-memory database.
+
+- **Author (Student ID):** Kamal Abbasli (`73740`)
+- **Partner (Student ID):** `74025`
 
 ## Features
 
-- **Create:** Add a new student.
-- **Read:** View all students and student details.
-- **Update:** Edit an existing student.
-- **Delete:** Remove a student.
-- Form validation for student name and email.
-- H2 in-memory database with sample data.
+- **Web UI (`/students`):** Create, view, edit, and delete student records in the browser.
+- **REST API (`/api/students`):** Full JSON CRUD endpoints with input validation and proper HTTP status codes (`200`, `201`, `204`, `400`, `404`).
+- **Application Metadata (`/api/info`):** Returns student ID, application name, and version.
+- **Statistics Endpoint (`/api/students/statistics`):** Added via collaborative GitHub Pull Request workflow.
 
-## Requirements
+## REST API Endpoints
 
-- JDK 17 or newer
-- IntelliJ IDEA
-- Internet connection for Maven to download dependencies
+| Method | Endpoint | Description | Status Codes |
+| :--- | :--- | :--- | :--- |
+| `GET` | `/api/students` | Get all students (supports `?name=` search filter) | `200 OK` |
+| `GET` | `/api/students/{id}` | Get a single student by ID | `200 OK`, `404 Not Found` |
+| `POST` | `/api/students` | Create a new student | `201 Created`, `400 Bad Request` |
+| `PUT` | `/api/students/{id}` | Update an existing student | `200 OK`, `400 Bad Request`, `404 Not Found` |
+| `DELETE` | `/api/students/{id}` | Delete a student by ID | `204 No Content`, `404 Not Found` |
+| `GET` | `/api/info` | Get application and student info | `200 OK` |
+| `GET` | `/api/students/statistics` | Get database statistics and contributor ID | `200 OK` |
 
-## Run in IntelliJ IDEA
+## Collaborative Pull Requests
 
-1. Extract the project ZIP file.
-2. Open IntelliJ IDEA and select **File → Open**.
-3. Select the extracted `java-crud-student` folder (the folder containing `pom.xml`).
-4. Allow IntelliJ to import the Maven project and download dependencies.
-5. Make sure the project SDK is Java 17 or newer.
-6. Open `src/main/java/com/student/crud/JavaCrudStudentApplication.java`.
-7. Click the green Run icon next to `JavaCrudStudentApplication`.
-8. Open <http://localhost:8080> in your browser.
+- **PR Merged into This Repository (by `74025`):** https://github.com/Kamal-Abbasli-73740/First-Java-CRUD-REST/pull/1
+- **PR Opened on Partner's Repository (by `74025` / `73740`):** [PASTE-PARTNER-PR-LINK-HERE]
 
-## Database console
+## Screenshots (`/doc`)
 
-While the application is running, open <http://localhost:8080/h2-console>.
+- **Web UI (`/students`):** `doc/01-web-ui-students.png`
+- **App Info Endpoint (`/api/info`):** `doc/02-api-info.png`
+- **Students List Endpoint (`/api/students`):** `doc/03-api-get-students.png`
+- **Statistics Endpoint (`/api/students/statistics`):** `doc/04-api-statistics.png`
+- **Merged GitHub Pull Request:** `doc/05-github-merged-pr.png`
 
-Use these connection settings:
+## Running the Application
 
-- JDBC URL: `jdbc:h2:mem:studentdb`
-- User Name: `sa`
-- Password: leave blank
-
-The database is in memory, so its data is reset when the application stops.
-
-## Main project structure
-
-```text
-java-crud-student/
-├── pom.xml
-├── README.md
-└── src/
-    ├── main/
-    │   ├── java/com/student/crud/
-    │   │   ├── JavaCrudStudentApplication.java
-    │   │   ├── controller/StudentController.java
-    │   │   ├── model/Student.java
-    │   │   ├── repository/StudentRepository.java
-    │   │   └── config/DataInitializer.java
-    │   └── resources/
-    │       ├── application.properties
-    │       ├── static/css/style.css
-    │       └── templates/
-    │           ├── students.html
-    │           ├── student-form.html
-    │           └── student-details.html
-    └── test/java/com/student/crud/
-        └── JavaCrudStudentApplicationTests.java
-```
-
-## CRUD mapping
-
-| Operation | URL | HTTP method |
-|---|---|---|
-| List students | `/students` | GET |
-| Show create form | `/students/new` | GET |
-| Save a student | `/students` | POST |
-| Show student details | `/students/{id}` | GET |
-| Show edit form | `/students/{id}/edit` | GET |
-| Delete a student | `/students/{id}/delete` | POST |
-
-## Publish to GitHub
-
-
-```bash
-git init
-git add .
-git commit -m "Create Java CRUD application"
-git branch -M main
-git remote add origin https://github.com/73740 Kamal-Abbasli/First-Java-.git
-git push -u origin main
-```
-
+1. Open the project in IntelliJ IDEA or run via Maven:
+   ```bash
+   ./mvnw spring-boot:run
