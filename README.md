@@ -31,11 +31,11 @@ A Spring Boot web and REST API application for managing student records, built w
 
 ## Screenshots (`/doc`)
 
-- **Web UI (`/students`):** `doc/01-web-ui-students.png`
-- **App Info Endpoint (`/api/info`):** `doc/02-api-info.png`
-- **Students List Endpoint (`/api/students`):** `doc/03-api-get-students.png`
-- **Statistics Endpoint (`/api/students/statistics`):** `doc/04-api-statistics.png`
-- **Merged GitHub Pull Request:** `doc/05-github-merged-pr.png`
+- **Web UI (`/students`):** `doc/Student_Manager_web_page.png`
+- **App Info & Statistics Endpoints (`/api/info`, `/api/students/statistics`):** `doc/JSON_response.png`
+- **Students List Endpoint (`/api/students`):** `doc/JSON_student_list.png`
+- **Merged Pull Request (This Repository):** `doc/My_PR.png`
+- **Pull Request on Partner's Repository:** `doc/Partner_PR.png`
 
 ## Running the Application
 
